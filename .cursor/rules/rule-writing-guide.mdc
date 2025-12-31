@@ -1,0 +1,250 @@
+---
+description: Guidelines for creating new Cursor rules - follow this when writing .mdc files
+globs: .cursor/rules/*.mdc
+alwaysApply: false
+---
+
+# Rule Writing Guide
+
+This rule defines how to write Cursor rule files (`.mdc`) correctly. Follow this guide when creating or editing rules to avoid hallucination and ensure consistency.
+
+---
+
+## File Format
+
+### Required Structure
+
+Every `.mdc` file MUST have:
+
+1. **Frontmatter** (YAML between `---` markers)
+2. **Title** (H1 heading)
+3. **Description** (1-2 sentences)
+4. **Instructions** (the actual rules)
+
+### Frontmatter Format
+
+```yaml
+---
+description: Short description shown in rule picker (required)
+globs: File pattern to match (optional, e.g., "**/*.ts")
+alwaysApply: true or false (optional, default false)
+---
+```
+
+### Valid Frontmatter Examples
+
+```yaml
+# Apply to all files always
+---
+description: Project-wide coding standards
+globs: **/*
+alwaysApply: true
+---
+
+# Apply only to TypeScript files
+---
+description: TypeScript-specific patterns
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Apply to specific folder
+---
+description: Component guidelines
+globs: "**/components/**/*.tsx"
+alwaysApply: false
+---
+```
+
+---
+
+## Writing Instructions
+
+### Be Specific and Actionable
+
+❌ **Vague (causes hallucination):**
+- "Write clean code"
+- "Follow best practices"
+- "Make it good"
+
+✅ **Specific (clear behavior):**
+- "Use camelCase for variable names"
+- "Add JSDoc comments to all exported functions"
+- "Limit functions to 30 lines maximum"
+
+### Use Imperative Mood
+
+❌ Bad: "The code should be formatted"
+✅ Good: "Format code using Prettier before saving"
+
+❌ Bad: "Errors are handled properly"
+✅ Good: "Wrap async calls in try/catch blocks"
+
+### Include Examples
+
+Always include:
+- At least one "Good" example
+- At least one "Bad" example (what to avoid)
+
+```markdown
+### Good Example
+
+```typescript
+// Descriptive function name
+function calculateTotalPrice(items: Item[]): number {
+  return items.reduce((sum, item) => sum + item.price, 0);
+}
+```
+
+### Bad Example
+
+```typescript
+// Vague function name, no types
+function calc(x) {
+  return x.reduce((a, b) => a + b.price, 0);
+}
+```
+```
+
+---
+
+## Rule Categories
+
+### Behavioral Rules
+Tell the AI HOW to behave:
+- Communication style
+- When to ask questions
+- How to handle errors
+
+### Code Style Rules
+Define coding standards:
+- Naming conventions
+- Formatting preferences
+- File organization
+
+### Pattern Rules
+Define architectural patterns:
+- How to structure components
+- API patterns
+- State management approaches
+
+### Workflow Rules
+Define process:
+- What to check before implementing
+- What to update after changes
+- How to document decisions
+
+---
+
+## Avoiding Hallucination
+
+### Do This
+
+1. **Reference actual files** - Point to real files in the codebase
+2. **Use concrete examples** - Show actual code, not abstract descriptions
+3. **Be exhaustive** - List all cases, don't assume AI knows context
+4. **Define boundaries** - Clearly state what's in scope and out of scope
+
+### Don't Do This
+
+1. **Assume context** - AI doesn't remember previous sessions
+2. **Use ambiguous terms** - "appropriate", "suitable", "proper"
+3. **Leave gaps** - If there's an edge case, document it
+4. **Contradict other rules** - Check existing rules first
+
+---
+
+## Template
+
+Use this template when creating new rules:
+
+```markdown
+---
+description: [One clear sentence]
+globs: [pattern or **/*]
+alwaysApply: [true/false]
+---
+
+# [Rule Name]
+
+[2-3 sentences explaining the purpose]
+
+---
+
+## When This Applies
+
+[Specific conditions when this rule is relevant]
+
+---
+
+## Instructions
+
+### Do This
+
+- [Instruction 1]
+- [Instruction 2]
+- [Instruction 3]
+
+### Don't Do This
+
+- [Anti-pattern 1]
+- [Anti-pattern 2]
+
+---
+
+## Examples
+
+### Good
+
+```[language]
+[code]
+```
+
+### Bad
+
+```[language]
+[code]
+```
+
+---
+
+## Exceptions
+
+[When this rule should NOT apply]
+
+---
+
+## Related Rules
+
+- [Link to related .mdc files]
+```
+
+---
+
+## Checklist Before Saving
+
+Before saving any rule file:
+
+- [ ] Frontmatter is valid YAML
+- [ ] Description is under 100 characters
+- [ ] Globs pattern is correct syntax
+- [ ] Instructions use action words
+- [ ] Examples are included
+- [ ] No conflicts with existing rules
+- [ ] File saved as `.mdc` extension
+
+---
+
+## File Naming
+
+Use kebab-case for rule files:
+
+✅ Good:
+- `code-style.mdc`
+- `react-components.mdc`
+- `api-error-handling.mdc`
+
+❌ Bad:
+- `CodeStyle.mdc`
+- `code_style.mdc`
+- `codestyle.mdc`

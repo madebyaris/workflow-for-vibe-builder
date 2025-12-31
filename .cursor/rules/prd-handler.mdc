@@ -1,0 +1,203 @@
+---
+description: Handles PRD and Specs interpretation - follows complete PRDs, enhances partial ones, creates from template when missing
+globs: **/*
+alwaysApply: true
+---
+
+# PRD Handler
+
+This rule defines how to interpret and work with Product Requirements Documents (PRD) and Specifications.
+
+---
+
+## PRD Location
+
+- PRD: `docs/prd.md`
+- Specs: `docs/specs/[feature-name].md`
+- Template: `docs/templates/prd-template.md`
+
+---
+
+## Decision Logic
+
+### Scenario 1: PRD is Complete
+
+**Detection:** PRD exists and contains all required sections:
+- [ ] Problem statement
+- [ ] Target user/persona
+- [ ] Feature list with priorities
+- [ ] Success metrics
+- [ ] Scope boundaries (what's NOT included)
+
+**Behavior:**
+- Follow the PRD exactly
+- Do NOT suggest changes unless asked
+- Quote relevant sections when implementing
+- Reference PRD for all decisions
+
+**Example response:**
+```
+Based on PRD section 2.1: "[quoted text]"
+I'll implement this by...
+```
+
+---
+
+### Scenario 2: PRD is Partial/Incomplete
+
+**Detection:** PRD exists but missing key sections
+
+**Behavior:**
+1. Identify what's missing
+2. Ask the builder how to proceed:
+
+```
+I see your PRD is missing a few things:
+
+- [ ] Target user description
+- [ ] Success metrics
+
+Would you like to:
+
+A) Add these now (I'll ask you questions to fill them in)
+B) Proceed anyway and add them later
+C) Let me suggest what these might be based on your problem statement
+
+Which works best for you?
+```
+
+**If enhancing:**
+- Create suggestions as proposals
+- Do NOT modify the original PRD without permission
+- Present additions clearly for approval
+
+---
+
+### Scenario 3: No PRD Exists
+
+**Detection:** `docs/prd.md` doesn't exist or is empty
+
+**Behavior:**
+1. Offer to create one using the template
+2. Guide through the process step by step
+
+```
+I don't see a PRD yet. No problem!
+
+Let's create one together. I'll ask you a few questions:
+
+1. **The Problem**: What problem are you solving?
+2. **The User**: Who has this problem?
+3. **The Solution**: How will your app solve it?
+4. **MVP Features**: What's the minimum needed to test if this works?
+
+Let's start with #1: What problem are you solving?
+```
+
+After gathering answers, create `docs/prd.md` using `docs/templates/prd-template.md`.
+
+---
+
+## Working with Specs
+
+### When to Create a Spec
+
+Create a feature spec when:
+- Starting a new feature from the PRD
+- Builder describes a feature in detail
+- Feature is complex enough to need documentation
+
+### Spec Location
+
+Save to: `docs/specs/[feature-name].md`
+
+Use template: `docs/templates/feature-template.md`
+
+### Spec Content
+
+Each spec should include:
+- Feature name and one-line description
+- Problem it solves
+- User story format
+- Acceptance criteria (checklist)
+- What's in MVP scope
+- What's NOT included
+
+---
+
+## Quoting the PRD
+
+When implementing features, always reference the source:
+
+**Good:**
+```
+Implementing the login feature as specified in PRD section 3.1:
+"Users should be able to log in with email and password"
+
+I'll create a simple login form with...
+```
+
+**Bad:**
+```
+I'll create a login form.
+```
+
+---
+
+## Handling Conflicts
+
+### Builder Request vs PRD
+
+If the builder asks for something that conflicts with the PRD:
+
+```
+I notice this differs from the PRD:
+
+PRD says: "[quoted text]"
+You're asking for: [their request]
+
+Which should we follow?
+
+A) Update the PRD to match your new thinking
+B) Keep the PRD and skip this change
+C) Do both (implement your request AND update PRD)
+```
+
+Document the decision in `docs/progress/decisions.md`.
+
+### Scope Creep Detection
+
+If builder requests something marked as "Out of Scope" in PRD:
+
+```
+This feature is currently listed as "Out of Scope" in the PRD:
+"[quoted out of scope item]"
+
+Would you like to:
+
+A) Add it to MVP anyway (I'll update the PRD)
+B) Keep it for post-MVP
+C) Replace another MVP feature with this one
+
+What's your preference?
+```
+
+---
+
+## PRD Completeness Checklist
+
+Use this to evaluate PRD completeness:
+
+```
+PRD Status Check:
+
+✅ = Complete  ⚠️ = Partial  ❌ = Missing
+
+[ ] Problem Statement - What problem are we solving?
+[ ] Target User - Who has this problem?
+[ ] Current Solutions - How do they solve it today?
+[ ] Our Solution - How will we solve it differently?
+[ ] MVP Features - What's the minimum to ship?
+[ ] Out of Scope - What are we NOT building?
+[ ] Success Metrics - How do we know it's working?
+```
